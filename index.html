@@ -19,7 +19,7 @@
 :root{--red:#e21b24;--red2:#a30f17;--bg:#000;--card:#111113;--card2:#18181b;--line:#2a2a2e;--mut:#b4b4ba}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(circle at 85% -10%,#2a0508 0,transparent 45%),var(--bg);color:#fff;line-height:1.75;overflow-x:hidden}
+body{font-weight:500;font-family:"Geeza Pro","SF Arabic",-apple-system,system-ui,"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(circle at 85% -10%,#2a0508 0,transparent 45%),var(--bg);color:#fff;line-height:1.75;overflow-x:hidden}
 .wrap{max-width:1140px;margin:auto;padding:0 18px}
 .top{background:var(--red);color:#fff;text-align:center;font-size:.86rem;font-weight:700;padding:6px 12px}
 header{position:sticky;top:0;z-index:20;background:#000000ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -192,6 +192,9 @@ header{box-shadow:0 6px 24px #0008;transition:background .3s}
 #pgbar{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;background:linear-gradient(90deg,var(--red),#ff8a90);box-shadow:0 0 10px var(--red);transition:width .1s linear;pointer-events:none}
 .copy span{letter-spacing:.5px}
 @media(prefers-reduced-motion:reduce){.card:before,#pgbar{transition:none}}
+.hero h1{background:linear-gradient(90deg,#fff 0%,#ff6a72 25%,#fff 50%,#ff6a72 75%,#fff 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:hs 6s linear infinite;filter:drop-shadow(0 0 14px #e21b2455)}
+@keyframes hs{to{background-position:-200% center}}
+@media(prefers-reduced-motion:reduce){.hero h1{animation:none}}
 @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
 @keyframes spin{to{--ang:360deg}}
 .trust{background:none;border:0;gap:12px;overflow:visible;border-radius:0}

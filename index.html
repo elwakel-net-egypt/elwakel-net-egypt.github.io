@@ -22,6 +22,7 @@
 :root{--red:#e21b24;--red2:#a30f17;--bg:#000;--card:#111113;--card2:#18181b;--line:#2a2a2e;--mut:#b4b4ba}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
+html,body{overflow-x:hidden;max-width:100%}main,section.home,.tile,.card{overflow-x:clip}
 body{font-weight:500;font-family:"Geeza Pro","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(circle at 85% -10%,#2a0508 0,transparent 45%),var(--bg);color:#fff;line-height:1.75;overflow-x:hidden}
 .wrap{max-width:1140px;margin:auto;padding:0 18px}
 .top{background:var(--red);color:#fff;text-align:center;font-size:.86rem;font-weight:700;padding:6px 12px}
@@ -268,7 +269,7 @@ section.home:before{content:"";display:block;height:2px;margin:0 auto 34px;width
 <footer><div class="wrap"><div class="fg"><div><div class="brand" style="margin-bottom:10px"><img src="1-logo.png" alt="" width="36" height="36" style="width:36px;height:36px"><span>Elwakel | Net egypt</span></div><p>شرائح eSIM وباقات إنترنت وPrivate Number. الطلب من خلال بوت تيليجرام.</p></div>
 <div><h4>الخدمات</h4><a href="#esim">شرائح eSIM</a><a href="#mobile">باقات الموبايل</a><a href="#private">Private Number</a></div>
 <div><h4>تواصل</h4><a href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">بوت تيليجرام</a><a href="https://my-bot-e752aa5d.aclclouds.online/" target="_blank" rel="noopener">موقع الدعم</a><a href="#faq">الأسئلة الشائعة</a></div></div>
-<div class="copy">© Elwakel | Net egypt - جميع الحقوق محفوظة<br>الأسعار بالجنيه المصري وقابلة للتغيير. تأكد من السعر الحالي في <a style="display:inline;color:#fff" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">البوت</a>.<br><span dir="ltr" style="opacity:.7;font-size:12px">v1.6</span></div></div></footer>
+<div class="copy">© Elwakel | Net egypt - جميع الحقوق محفوظة<br>الأسعار بالجنيه المصري وقابلة للتغيير. تأكد من السعر الحالي في <a style="display:inline;color:#fff" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">البوت</a>.<br><span dir="ltr" style="opacity:.7;font-size:12px">v1.6.1</span></div></div></footer>
 <div class="float"><a class="btn " href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب من البوت</a></div>
 <div id="pgbar"></div><script>(function(){var p=document.getElementById("pgbar"),t=0;addEventListener("scroll",function(){if(t)return;t=1;requestAnimationFrame(function(){var h=document.documentElement.scrollHeight-innerHeight;p.style.width=(h>0?scrollY/h*100:0)+"%";t=0})},{passive:true})})();</script>
 <script>(function(){var V=['esim','mobile','private'],b=document.body;

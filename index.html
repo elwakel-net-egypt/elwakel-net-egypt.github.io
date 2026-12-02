@@ -181,6 +181,17 @@ footer a{color:var(--mut);text-decoration:none;display:block;padding:2px 0}foote
 .pic .ic svg path{animation:pth 3.2s ease-in-out infinite}
 @keyframes pth{0%,100%{filter:none}50%{filter:drop-shadow(0 0 4px #e21b24)}}
 @media(prefers-reduced-motion:reduce){.pic .ic,.tile>.ic,.pic .ic svg *,.tile>.ic svg *{animation:none!important}}
+/* v1.2 polish */
+.sh h2{background:linear-gradient(90deg,#fff,#ffb3b8 55%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;display:inline-block}
+.sh h2:after{content:"";display:block;height:3px;width:46px;margin:8px auto 0;border-radius:3px;background:linear-gradient(90deg,var(--red),#ff6b73);transition:width .5s}
+.sh:hover h2:after{width:90px}
+.card:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,#ffffff12 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s;pointer-events:none}
+@media(hover:hover){.card:hover:before{transform:translateX(120%)}}
+header{box-shadow:0 6px 24px #0008;transition:background .3s}
+.btn{transition:transform .2s,box-shadow .25s,filter .2s}.btn:active{transform:scale(.97)}
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;background:linear-gradient(90deg,var(--red),#ff8a90);box-shadow:0 0 10px var(--red);transition:width .1s linear;pointer-events:none}
+.copy span{letter-spacing:.5px}
+@media(prefers-reduced-motion:reduce){.card:before,#pgbar{transition:none}}
 @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
 @keyframes spin{to{--ang:360deg}}
 .trust{background:none;border:0;gap:12px;overflow:visible;border-radius:0}
@@ -251,8 +262,9 @@ section.home:before{content:"";display:block;height:2px;margin:0 auto 34px;width
 <footer><div class="wrap"><div class="fg"><div><div class="brand" style="margin-bottom:10px"><img src="1-logo.png" alt="" width="36" height="36" style="width:36px;height:36px"><span>Elwakel | Net egypt</span></div><p>شرائح eSIM وباقات إنترنت وPrivate Number. الطلب من خلال بوت تيليجرام.</p></div>
 <div><h4>الخدمات</h4><a href="#esim">شرائح eSIM</a><a href="#mobile">باقات الموبايل</a><a href="#private">Private Number</a></div>
 <div><h4>تواصل</h4><a href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">بوت تيليجرام</a><a href="https://my-bot-e752aa5d.aclclouds.online/" target="_blank" rel="noopener">موقع الدعم</a><a href="#faq">الأسئلة الشائعة</a></div></div>
-<div class="copy">© Elwakel | Net egypt - جميع الحقوق محفوظة<br>الأسعار بالجنيه المصري وقابلة للتغيير. تأكد من السعر الحالي في <a style="display:inline;color:#fff" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">البوت</a>.<br><span dir="ltr" style="opacity:.7;font-size:12px">v1.1</span></div></div></footer>
+<div class="copy">© Elwakel | Net egypt - جميع الحقوق محفوظة<br>الأسعار بالجنيه المصري وقابلة للتغيير. تأكد من السعر الحالي في <a style="display:inline;color:#fff" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">البوت</a>.<br><span dir="ltr" style="opacity:.7;font-size:12px">v1.2</span></div></div></footer>
 <div class="float"><a class="btn white" href="https://my-bot-e752aa5d.aclclouds.online/" target="_blank" rel="noopener">الدعم</a><a class="btn " href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب من البوت</a></div>
+<div id="pgbar"></div><script>(function(){var p=document.getElementById("pgbar"),t=0;addEventListener("scroll",function(){if(t)return;t=1;requestAnimationFrame(function(){var h=document.documentElement.scrollHeight-innerHeight;p.style.width=(h>0?scrollY/h*100:0)+"%";t=0})},{passive:true})})();</script>
 <script>(function(){var V=['esim','mobile','private'],b=document.body;
 function show(id){V.forEach(function(v){var e=document.getElementById(v);if(e)e.classList.toggle('open',v===id)});b.classList.toggle('inview',!!id)}
 function route(){var h=location.hash.slice(1);if(V.indexOf(h)>-1){show(h);window.scrollTo(0,0)}else{show(null);if(h){var t=document.getElementById(h);if(t)setTimeout(function(){t.scrollIntoView()},30)}}}

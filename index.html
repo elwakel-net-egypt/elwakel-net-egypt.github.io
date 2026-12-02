@@ -5,124 +5,163 @@
 <meta name="description" content="شرائح eSIM إنترنت أنلميتد، باقات فودافون فليكس واتصالات (كنسلة) وWE Gold وأورانج، وخدمة Private Number. اطلب بسهولة من بوت تيليجرام.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Elwakel | Net egypt"><meta property="og:description" content="شرائح eSIM وباقات إنترنت بأسعار تنافسية. اطلب من البوت على تيليجرام."><meta property="og:image" content="2-banner.jpg"><meta property="og:type" content="website">
-<link rel="icon" href="logo.jpg">
+<link rel="icon" href="1-logo.png">
 <style>
-:root{--red:#e21b24;--blue:#ffffff;--bg:#000;--card:#111113;--line:#2a2a2e;--mut:#b4b4ba}
+:root{--red:#e21b24;--red2:#a30f17;--bg:#000;--card:#111113;--card2:#18181b;--line:#2a2a2e;--mut:#b4b4ba}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:74px}
-body{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(circle at 85% -10%,#2a0508 0,transparent 45%),radial-gradient(circle at 0 25%,#1a0305 0,transparent 40%),var(--bg);color:#fff;line-height:1.75;overflow-x:hidden}
-.wrap{max-width:1080px;margin:auto;padding:0 16px}
-header{position:sticky;top:0;z-index:20;background:#000000f0;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(circle at 85% -10%,#2a0508 0,transparent 45%),var(--bg);color:#fff;line-height:1.75;overflow-x:hidden}
+.wrap{max-width:1140px;margin:auto;padding:0 18px}
+.top{background:var(--red);color:#fff;text-align:center;font-size:.86rem;font-weight:700;padding:6px 12px}
+header{position:sticky;top:0;z-index:20;background:#000000ee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:9px 0;gap:12px}
-.brand{font-size:.95rem;min-width:0;display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;color:#fff;font-size:.95rem}
 .brand span{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
-.brand img{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--red)}
-.links{display:flex;gap:18px;font-size:.92rem}
+.brand img{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid var(--red);object-fit:cover}
+.links{display:flex;gap:20px;font-size:.92rem}
 .links a{color:var(--mut);text-decoration:none;font-weight:600}
 .links a:hover{color:#fff}
-.btn{display:inline-block;background:linear-gradient(135deg,#e21b24,#a30f17);color:#fff;text-decoration:none;font-weight:800;padding:14px 30px;border-radius:50px;box-shadow:0 0 22px #e21b2455;transition:.2s;text-align:center}
-.btn:hover{transform:translateY(-2px);box-shadow:0 0 32px #e21b2499}
-.btn.sm{padding:10px 22px;font-size:.92rem;margin-top:14px;display:block}
-.btn.nav-btn{white-space:nowrap;padding:9px 20px;font-size:.9rem}
-.btn.blue{background:#fff;color:#000;box-shadow:0 0 22px #ffffff33}
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;padding:42px 0 30px}
+.navbtns{display:flex;gap:8px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;text-decoration:none;font-weight:800;padding:13px 28px;border-radius:12px;box-shadow:0 6px 22px #e21b2433;transition:.2s;text-align:center;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px #e21b2477}
+.btn.sm{padding:11px 18px;font-size:.95rem;display:block;margin-top:16px}
+.btn.nav-btn{padding:8px 18px;font-size:.88rem;white-space:nowrap}
+.btn.white{background:#fff;color:#000;box-shadow:0 6px 22px #ffffff22}
+.btn.ghost{background:transparent;border:1px solid #444;box-shadow:none}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;padding:46px 0 26px}
 .hero h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.35;margin-bottom:12px}
 .hero h1 span{color:var(--red)}
 .hero p{color:var(--mut);margin-bottom:22px;max-width:520px}
-.hero .cta-row{display:flex;gap:12px;flex-wrap:wrap}
-.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
 .hero img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:20px;border:1px solid var(--line);box-shadow:0 0 50px #e21b2433}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:10px 0 6px}
-.stat{background:#111113cc;border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center}
-.stat b{display:block;color:var(--blue);font-size:1.15rem}
-.stat span{font-size:.85rem;color:var(--mut)}
-section{padding:38px 0}
-h2{font-size:1.7rem;text-align:center;margin-bottom:6px}
-h2:after{content:"";display:block;width:70px;height:4px;margin:8px auto 0;border-radius:4px;background:linear-gradient(90deg,var(--red),#fff)}
-.sub{text-align:center;color:var(--mut);margin-bottom:26px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.card{background:linear-gradient(160deg,#18181b,var(--card));border:1px solid var(--line);border-radius:20px;padding:22px;position:relative}
-.card.hot{border-color:var(--red);box-shadow:0 0 28px #e21b2444}
-.card h3{font-size:1.15rem;margin-bottom:4px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--card);border:1px solid var(--line);border-radius:18px;margin:14px 0 6px;overflow:hidden}
+.tr{display:flex;align-items:center;gap:12px;padding:16px 16px;border-inline-start:1px solid var(--line)}
+.tr:first-child{border:0;background:linear-gradient(135deg,#2a0508,#111113)}
+.tr b{display:block;font-size:.98rem}.tr span{font-size:.8rem;color:var(--mut);line-height:1.4;display:block}
+.ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#e21b2422;color:var(--red)}
+.ic svg{width:24px;height:24px;fill:currentColor}
+section{padding:40px 0}
+.sh{text-align:center;margin-bottom:26px}
+.sh h2{font-size:1.75rem}
+.sh h2:after{content:"";display:block;width:70px;height:4px;margin:8px auto 0;border-radius:4px;background:linear-gradient(90deg,var(--red),#fff)}
+.sh p{color:var(--mut);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.grid.c3{grid-template-columns:repeat(3,1fr);max-width:900px;margin:auto}
+.card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
+.prod{display:flex;flex-direction:column;transition:.2s}
+.prod:hover{transform:translateY(-4px);border-color:#555}
+.prod .btn.sm{margin-top:auto}
+.prod ul{margin-bottom:6px}
+.card.hot{border-color:var(--red);box-shadow:0 0 30px #e21b2433}
+.pic{margin-bottom:10px}
+.card h3{font-size:1.12rem;margin-bottom:4px}
 .csub{color:var(--mut);font-size:.88rem;margin-bottom:6px}
-.tag{position:absolute;top:-13px;right:18px;background:var(--red);font-size:.78rem;font-weight:800;padding:2px 14px;border-radius:20px}
+.inc{font-weight:700;font-size:.86rem;margin:4px 0 8px;color:#fff}
+.tag{position:absolute;top:-13px;inset-inline-end:16px;background:var(--red);font-size:.78rem;font-weight:800;padding:2px 14px;border-radius:20px}
 ul{list-style:none;margin-top:8px}
-li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
-li:last-child{border:0}
+.rows li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.rows li:last-child{border:0}
+.ck li{padding:5px 0;color:#e8e8ea;font-size:.95rem}
+.ck li:before{content:"✓";color:var(--red);font-weight:900;margin-inline-end:8px}
 .p{color:var(--red);font-weight:900;white-space:nowrap}
-.p i{font-style:normal;font-weight:600;font-size:.8rem;color:var(--mut);margin-right:4px}
-.big{font-size:2.3rem;color:var(--red);font-weight:900;margin:6px 0 4px}
-.big small{font-size:1rem;color:var(--mut);font-weight:600}
+.p i{font-style:normal;font-weight:600;font-size:.8rem;color:var(--mut);margin-inline-start:4px}
+.big{font-size:2.4rem;color:#fff;font-weight:900;margin:2px 0 4px;line-height:1.2}
+.big small{font-size:1rem;color:var(--red);font-weight:800}
+.sub3{text-align:center;font-size:1.15rem;margin:34px 0 16px}
+.sub3 b{border-bottom:3px solid var(--red);padding-bottom:3px}
 .tbl{overflow-x:auto;border-radius:16px;border:1px solid var(--line)}
 table{width:100%;border-collapse:collapse;background:var(--card)}
 th,td{padding:12px 10px;text-align:center;border-bottom:1px solid var(--line)}
 tr:last-child td{border:0}
-th{background:#1c1c20;color:var(--blue)}
+th{background:#1c1c20;color:#fff}
 .note{margin-top:14px;text-align:center;color:var(--mut);font-size:.9rem}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:s}
 .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 18px;text-align:center}
 .step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;margin:0 auto 10px;border-radius:50%;background:linear-gradient(135deg,var(--red),#7a0c12);font-weight:900}
-.step h3{margin-bottom:4px}
 .step p{color:var(--mut);font-size:.92rem}
+.guar{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.gbox{background:linear-gradient(135deg,#2a0508,#111113);border:1px solid var(--red);border-radius:20px;padding:26px}
+.gbox h3{font-size:1.3rem;margin-bottom:8px}.gbox p{color:#ddd}
+.gbox.w{background:var(--card);border-color:var(--line)}
+.gbox ul li{padding:4px 0}.gbox ul li:before{content:"✓";color:var(--red);font-weight:900;margin-inline-end:8px}
 details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:700}
+details[open]{border-color:#555}
 details p{color:var(--mut);margin-top:8px}
-.center{text-align:center}
 .cta{text-align:center;background:linear-gradient(135deg,#2a0508,#000);border:1px solid var(--line);border-radius:24px;padding:40px 18px}
-.cta p{color:var(--mut);margin-bottom:18px}
-footer{border-top:1px solid var(--line);text-align:center;color:#8a8a90;padding:28px 16px 100px;font-size:.88rem}
-footer a{color:var(--blue);text-decoration:none}
-.float{position:fixed;bottom:12px;left:14px;right:14px;z-index:30;text-align:center;display:none}
-.float .btn{width:100%;max-width:440px}
-@media(max-width:820px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.hero .cta-row{justify-content:center}.links{display:none}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.float{display:block}.nav .nav-btn{display:none}}
+.cta p{color:var(--mut);margin:6px 0 18px}
+footer{background:#050505;border-top:1px solid var(--line);margin-top:30px;padding:36px 0 110px;color:#8a8a90;font-size:.9rem}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}
+footer h4{color:#fff;margin-bottom:8px}
+footer a{color:var(--mut);text-decoration:none;display:block;padding:2px 0}footer a:hover{color:#fff}
+.copy{border-top:1px solid var(--line);margin-top:24px;padding-top:16px;text-align:center}
+.float{position:fixed;bottom:12px;left:14px;right:14px;z-index:30;display:flex;gap:10px;justify-content:center}
+.float .btn{flex:1;max-width:260px;padding:12px 16px;box-shadow:0 8px 26px #000}
+
+.tile{display:block;text-decoration:none;color:#fff;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:22px;transition:.25s;position:relative;overflow:hidden}
+.tile:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--red)}
+.tile:hover{transform:translateY(-5px);border-color:var(--red);box-shadow:0 12px 34px #e21b2433}
+.tile h3{margin:10px 0 2px;font-size:1.15rem}.tile p{color:var(--mut);font-size:.9rem}
+.tile .from{display:inline-block;margin-top:12px;font-size:.88rem;color:var(--mut)}.tile .from b{color:var(--red);font-size:1.25rem}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in,.nojs .rv{opacity:1;transform:none}
+.hero img{animation:fl 6s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.btn.o{animation:pl 2.6s infinite}
+@keyframes pl{0%,100%{box-shadow:0 6px 22px #e21b2433}50%{box-shadow:0 6px 30px #e21b2499}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero img,.btn.o{animation:none}}
+.grid.c3.tiles{max-width:1000px}
+.grid.cen{display:flex;flex-wrap:wrap;justify-content:center}.grid.cen>.card{flex:1 1 250px;max-width:360px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.cta-row{justify-content:center}.links{display:none}.trust{grid-template-columns:1fr 1fr}.tr:nth-child(3){border-inline-start:0}.tr:nth-child(n+3){border-top:1px solid var(--line)}.grid.c3,.guar{grid-template-columns:1fr}.fg{grid-template-columns:1fr}}
+@media(max-width:560px){.nav .nav-btn.o{display:none}.brand span{font-size:.85rem}.tr{padding:12px}.tr b{font-size:.88rem}.ic{width:36px;height:36px}}
 </style></head><body>
-<header><div class="wrap nav"><a class="brand" href="#top"><img src="logo.jpg" alt="شعار Elwakel | Net egypt"><span>Elwakel | Net egypt</span></a>
-<nav class="links"><a href="#esim">eSIM</a><a href="#mobile">باقات الموبايل</a><a href="#private">Private Number</a><a href="#ref">الإحالات</a><a href="#faq">الأسئلة</a></nav>
-<a class="btn nav-btn" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب من البوت</a></div></header>
+<div class="top">استرداد خلال 18 ساعة • تفعيل سريع • الطلب من خلال بوت تيليجرام</div>
+<header><div class="wrap nav"><a class="brand" href="#top"><img src="1-logo.png" alt="شعار Elwakel | Net egypt"><span>Elwakel | Net egypt</span></a>
+<nav class="links"><a href="#esim">eSIM</a><a href="#mobile">باقات الموبايل</a><a href="#private">Private Number</a><a href="#guarantee">الضمان</a><a href="#faq">الأسئلة</a></nav>
+<div class="navbtns"><a class="btn nav-btn white" href="https://my-bot-e752aa5d.aclclouds.online/" target="_blank" rel="noopener">الدعم</a><a class="btn nav-btn o" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب من البوت</a></div></div></header>
 <main class="wrap" id="top">
 <div class="hero"><div><h1>إنترنت <span>أنلميتد</span> بأسعار تنافسية</h1>
 <p>شرائح eSIM إنترنت أنلميتد، وباقات فودافون واتصالات ووي وأورانج، وخدمة Private Number. اطلب بسهولة وسرعة من خلال بوت تيليجرام.</p>
 <div class="cta-row"><a class="btn " href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب من البوت</a><a class="btn ghost" href="#esim">شوف الأسعار</a></div></div>
 <img src="2-banner.jpg" alt="Elwakel | Net egypt" width="1280" height="640"></div>
-<div class="stats"><div class="stat"><b>تفعيل سريع</b><span>بعد تأكيد الطلب</span></div><div class="stat"><b>أنلميتد</b><span>من غير حد للسرعة</span></div><div class="stat"><b>كل الشبكات</b><span>4 شبكات</span></div><div class="stat"><b>دعم مباشر</b><span>من خلال البوت</span></div></div>
+<div class="trust"><div class="tr"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v4l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div><b>استرداد خلال 18 ساعة</b><span>ضمان استرداد لو الطلب ما اتنفذش</span></div></div><div class="tr"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span><div><b>تفعيل سريع</b><span>بعد تأكيد الطلب</span></div></div><div class="tr"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></span><div><b>دعم مباشر</b><span>من البوت أو موقع الدعم</span></div></div><div class="tr"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10.5 10.5 0 0 1 14 0M8.500 16a5.5 5.5 0 0 1 7 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.8"/></svg></span><div><b>كل الشبكات</b><span>فودافون • اتصالات • WE • أورانج</span></div></div></div>
 
-<section id="esim"><h2>شرائح eSIM إنترنت أنلميتد</h2><p class="sub">تفعيل سريع من غير شريحة فعلية</p>
-<div class="grid" style="max-width:700px;margin:auto">
-<article class="card"><h3>أنلميتد 15 يوم</h3><div class="big">180 <small>ج.م</small></div><ul><li>إنترنت أنلميتد</li><li>صلاحية 15 يوماً</li><li>من غير حد يومي أو سقف للاستخدام</li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article>
-<article class="card hot"><span class="tag">الأكثر طلباً</span><h3>أنلميتد 30 يوم</h3><div class="big">250 <small>ج.م</small></div><ul><li>إنترنت أنلميتد</li><li>صلاحية 30 يوماً</li><li>من غير حد يومي أو سقف للاستخدام</li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article>
-<article class="card"><h3>أنلميتد 60 يوم</h3><div class="big">400 <small>ج.م</small></div><ul><li>إنترنت أنلميتد</li><li>صلاحية 60 يوماً</li><li>توفير أكبر مع المدة الأطول</li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article></div>
+<section id="cats" style="padding-top:26px"><div class="grid c3 tiles">
+<a class="tile" href="#esim"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><rect x="9" y="12" width="6" height="6" rx="1"/></svg></span><h3>شرائح eSIM أنلميتد</h3><p>تفعيل سريع من غير شريحة فعلية</p><span class="from">ابتداءً من <b>180</b> ج.م</span></a>
+<a class="tile" href="#mobile"><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="18.5" r="1.2"/></svg></span><h3>باقات الموبايل</h3><p>فودافون • اتصالات • WE • أورانج</p><span class="from">ابتداءً من <b>50</b> ج.م</span></a>
+<a class="tile" href="#private"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span><h3>Private Number</h3><p>رقم مخفي + أرقام مميزة</p><span class="from">ابتداءً من <b>655</b> ج.م</span></a></div></section>
+
+<section id="esim"><div class="sh"><h2>شرائح eSIM إنترنت أنلميتد</h2><p>تفعيل سريع من غير شريحة فعلية</p></div>
+<div class="grid c3"><article class="card prod"><div class="pic"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><rect x="9" y="12" width="6" height="6" rx="1"/></svg></span></div><h3>أنلميتد 15 يوم</h3><div class="big">180 <small>ج.م</small></div><ul class="ck"><li>إنترنت أنلميتد</li><li>صلاحية 15 يوماً</li><li>من غير حد يومي أو سقف للاستخدام</li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article><article class="card prod hot"><span class="tag">الأكثر طلباً</span><div class="pic"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><rect x="9" y="12" width="6" height="6" rx="1"/></svg></span></div><h3>أنلميتد 30 يوم</h3><div class="big">250 <small>ج.م</small></div><ul class="ck"><li>إنترنت أنلميتد</li><li>صلاحية 30 يوماً</li><li>من غير حد يومي أو سقف للاستخدام</li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article><article class="card prod"><div class="pic"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><rect x="9" y="12" width="6" height="6" rx="1"/></svg></span></div><h3>أنلميتد 60 يوم</h3><div class="big">400 <small>ج.م</small></div><ul class="ck"><li>إنترنت أنلميتد</li><li>صلاحية 60 يوماً</li><li>توفير أكبر مع المدة الأطول</li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article></div>
 <p class="note">لازم الجهاز يدعم eSIM ويكون غير مقفول على شركة معينة (Unlocked).</p></section>
 
-<section id="mobile"><h2>باقات الموبايل</h2><p class="sub">التفعيل برقم الهاتف، والدفع قبل التفعيل</p>
-<h3 class="center" style="margin:10px 0 16px">فودافون فليكس</h3><div class="grid"><article class="card"><h3>فودافون فليكس 52</h3><ul><li><span>3000 فليكس</span><b class="p">50<i>ج.م</i></b></li><li><span>6000 فليكس</span><b class="p">90<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article><article class="card"><h3>فودافون فليكس 80</h3><ul><li><span>6000 فليكس</span><b class="p">90<i>ج.م</i></b></li><li><span>10000 فليكس</span><b class="p">150<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article><article class="card"><h3>فودافون فليكس 115</h3><ul><li><span>10000 فليكس</span><b class="p">150<i>ج.م</i></b></li><li><span>18000 فليكس</span><b class="p">250<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article><article class="card"><h3>فودافون فليكس 175</h3><ul><li><span>9000 فليكس</span><b class="p">120<i>ج.م</i></b></li><li><span>18000 فليكس</span><b class="p">250<i>ج.م</i></b></li><li><span>42000 فليكس</span><b class="p">500<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article><article class="card"><h3>فودافون فليكس 345</h3><ul><li><span>21000 فليكس</span><b class="p">270<i>ج.م</i></b></li><li><span>42000 فليكس</span><b class="p">500<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article></div>
-<h3 class="center" style="margin:34px 0 16px">اتصالات (كنسلة)</h3>
-<div class="tbl"><table><tr><th>الباقة</th><th>سعر التفعيل</th><th>سعر التجديد</th></tr><tr><td>100 جيجا + مكالمات</td><td><b class="p">700<i>ج.م</i></b></td><td><b class="p">450<i>ج.م</i></b></td></tr><tr><td>60 جيجا + مكالمات</td><td><b class="p">570<i>ج.م</i></b></td><td><b class="p">370<i>ج.م</i></b></td></tr><tr><td>50 جيجا + مكالمات</td><td><b class="p">520<i>ج.م</i></b></td><td><b class="p">320<i>ج.م</i></b></td></tr><tr><td>40 جيجا + مكالمات</td><td><b class="p">470<i>ج.م</i></b></td><td><b class="p">270<i>ج.م</i></b></td></tr><tr><td>30 جيجا + مكالمات</td><td><b class="p">420<i>ج.م</i></b></td><td><b class="p">230<i>ج.م</i></b></td></tr><tr><td>23 جيجا + مكالمات</td><td><b class="p">370<i>ج.م</i></b></td><td><b class="p">200<i>ج.م</i></b></td></tr></table></div>
+<section id="mobile"><div class="sh"><h2>باقات الموبايل</h2><p>التفعيل برقم الهاتف، والدفع قبل التفعيل</p></div>
+<h3 class="sub3"><b>فودافون فليكس</b></h3><div class="grid cen"><article class="card prod"><h3>فودافون فليكس 52</h3><ul class="rows"><li><span>3000 فليكس</span><b class="p">50<i>ج.م</i></b></li><li><span>6000 فليكس</span><b class="p">90<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article><article class="card prod"><h3>فودافون فليكس 80</h3><ul class="rows"><li><span>6000 فليكس</span><b class="p">90<i>ج.م</i></b></li><li><span>10000 فليكس</span><b class="p">150<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article><article class="card prod"><h3>فودافون فليكس 115</h3><ul class="rows"><li><span>10000 فليكس</span><b class="p">150<i>ج.م</i></b></li><li><span>18000 فليكس</span><b class="p">250<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article><article class="card prod"><h3>فودافون فليكس 175</h3><ul class="rows"><li><span>9000 فليكس</span><b class="p">120<i>ج.م</i></b></li><li><span>18000 فليكس</span><b class="p">250<i>ج.م</i></b></li><li><span>42000 فليكس</span><b class="p">500<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article><article class="card prod"><h3>فودافون فليكس 345</h3><ul class="rows"><li><span>21000 فليكس</span><b class="p">270<i>ج.م</i></b></li><li><span>42000 فليكس</span><b class="p">500<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article></div>
+<h3 class="sub3"><b>اتصالات (كنسلة)</b></h3><div class="tbl"><table><tr><th>الباقة</th><th>سعر التفعيل</th><th>سعر التجديد</th></tr><tr><td>100 جيجا + مكالمات</td><td><b class="p">700<i>ج.م</i></b></td><td><b class="p">450<i>ج.م</i></b></td></tr><tr><td>60 جيجا + مكالمات</td><td><b class="p">570<i>ج.م</i></b></td><td><b class="p">370<i>ج.م</i></b></td></tr><tr><td>50 جيجا + مكالمات</td><td><b class="p">520<i>ج.م</i></b></td><td><b class="p">320<i>ج.م</i></b></td></tr><tr><td>40 جيجا + مكالمات</td><td><b class="p">470<i>ج.م</i></b></td><td><b class="p">270<i>ج.م</i></b></td></tr><tr><td>30 جيجا + مكالمات</td><td><b class="p">420<i>ج.م</i></b></td><td><b class="p">230<i>ج.م</i></b></td></tr><tr><td>23 جيجا + مكالمات</td><td><b class="p">370<i>ج.م</i></b></td><td><b class="p">200<i>ج.م</i></b></td></tr></table></div>
 <p class="note">كنسلة اتصالات: لازم الخط يكون مسجّل باسم العميل مع البطاقة الشخصية.</p>
-<h3 class="center" style="margin:34px 0 16px">WE Gold و أورانج</h3><div class="grid"><article class="card"><h3>WE Gold</h3><p class="csub">إنترنت ومكالمات</p><ul><li><span>20 جيجا + 1000 دقيقة</span><b class="p">230<i>ج.م</i></b></li><li><span>30 جيجا + 1500 دقيقة</span><b class="p">340<i>ج.م</i></b></li><li><span>40 جيجا + 2000 دقيقة</span><b class="p">430<i>ج.م</i></b></li><li><span>50 جيجا + 2500 دقيقة</span><b class="p">510<i>ج.م</i></b></li><li><span>60 جيجا + 3000 دقيقة</span><b class="p">570<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article><article class="card"><h3>أورانج</h3><p class="csub">عروض لحد 150 ألف وحدة</p><ul><li><span>50 جيجا</span><b class="p">250<i>ج.م</i></b></li><li><span>60 جيجا</span><b class="p">285<i>ج.م</i></b></li><li><span>70 جيجا</span><b class="p">305<i>ج.م</i></b></li><li><span>100 جيجا</span><b class="p">380<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article></div></section>
+<h3 class="sub3"><b>WE Gold و أورانج</b></h3><div class="grid cen" style="max-width:760px;margin:auto"><article class="card prod"><h3>WE Gold</h3><p class="csub">إنترنت ومكالمات</p><ul class="rows"><li><span>20 جيجا + 1000 دقيقة</span><b class="p">230<i>ج.م</i></b></li><li><span>30 جيجا + 1500 دقيقة</span><b class="p">340<i>ج.م</i></b></li><li><span>40 جيجا + 2000 دقيقة</span><b class="p">430<i>ج.م</i></b></li><li><span>50 جيجا + 2500 دقيقة</span><b class="p">510<i>ج.م</i></b></li><li><span>60 جيجا + 3000 دقيقة</span><b class="p">570<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article><article class="card prod"><h3>أورانج</h3><p class="csub">عروض لحد 150 ألف وحدة</p><ul class="rows"><li><span>50 جيجا</span><b class="p">250<i>ج.م</i></b></li><li><span>60 جيجا</span><b class="p">285<i>ج.م</i></b></li><li><span>70 جيجا</span><b class="p">305<i>ج.م</i></b></li><li><span>100 جيجا</span><b class="p">380<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article></div></section>
 
-<section id="private"><h2>Private Number</h2><p class="sub">شريحة eSIM بإنترنت ومكالمات ورسائل SMS غير محدودة، ويظهر للطرف الآخر «Private Number»</p>
-<div class="grid">
-<article class="card"><h3>Private Number</h3><p class="csub">الخيار الأساسي: رقم مخفي</p><p class="csub" style="color:var(--fg,inherit);font-weight:700">✅ السعر يشمل إنترنت غير محدود + مكالمات ورسائل SMS غير محدودة طوال مدة الاشتراك</p><ul><li><span>15 يوم</span><b class="p">720<i>ج.م</i></b></li><li><span>30 يوم</span><b class="p">920<i>ج.م</i></b></li><li><span>60 يوم</span><b class="p">1265<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article>
-<article class="card"><h3>أرقام مميزة</h3><p class="csub">اختار الرقم المناسب لك من البوت</p><p class="csub" style="color:var(--fg,inherit);font-weight:700">✅ السعر يشمل إنترنت غير محدود + مكالمات ورسائل SMS غير محدودة طوال مدة الاشتراك</p><ul><li><span>15 يوم</span><b class="p">655<i>ج.م</i></b></li><li><span>30 يوم</span><b class="p">855<i>ج.م</i></b></li><li><span>60 يوم</span><b class="p">1200<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article></div></section>
+<section id="private"><div class="sh"><h2>Private Number</h2><p>شريحة eSIM بإنترنت ومكالمات ورسائل SMS غير محدودة، ويظهر للطرف الآخر «Private Number»</p></div>
+<div class="grid" style="max-width:760px;margin:auto"><article class="card prod hot"><div class="pic"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span></div><h3>Private Number</h3><p class="csub">الخيار الأساسي: رقم مخفي</p><p class="inc">✓ السعر يشمل إنترنت غير محدود + مكالمات ورسائل SMS غير محدودة طوال مدة الاشتراك</p><ul class="rows"><li><span>15 يوم</span><b class="p">720<i>ج.م</i></b></li><li><span>30 يوم</span><b class="p">920<i>ج.م</i></b></li><li><span>60 يوم</span><b class="p">1265<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article><article class="card prod"><div class="pic"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></span></div><h3>أرقام مميزة</h3><p class="csub">اختار الرقم المناسب لك من البوت</p><p class="inc">✓ السعر يشمل إنترنت غير محدود + مكالمات ورسائل SMS غير محدودة طوال مدة الاشتراك</p><ul class="rows"><li><span>15 يوم</span><b class="p">655<i>ج.م</i></b></li><li><span>30 يوم</span><b class="p">855<i>ج.م</i></b></li><li><span>60 يوم</span><b class="p">1200<i>ج.م</i></b></li></ul><a class="btn sm" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب الآن</a></article></div></section>
 
-<section id="how"><h2>إزاي تطلب؟</h2><p class="sub">أربع خطوات بسيطة</p>
-<div class="steps"><div class="step"><h3>افتح البوت</h3><p>ادخل على بوت تيليجرام واختار الخدمة.</p></div><div class="step"><h3>اختار الباقة</h3><p>حدد الباقة اللي تناسبك وشوف الفاتورة.</p></div><div class="step"><h3>ادفع وابعت الإيصال</h3><p>الدفع بفودافون كاش، وابعت صورة التحويل في البوت.</p></div><div class="step"><h3>استلم طلبك</h3><p>بعد تأكيد الدفع بيتم التفعيل أو إرسال الشريحة.</p></div></div></section>
+<section id="guarantee"><div class="sh"><h2>ثقتك تهمنا</h2><p>ضمان واضح ودعم مباشر</p></div>
+<div class="guar"><div class="gbox"><h3>استرداد خلال 18 ساعة</h3><p>لو حصلت أي مشكلة في طلبك، تواصل مع الدعم خلال 18 ساعة وهنساعدك في الاسترداد.</p></div>
+<div class="gbox w"><h3>شراء واضح وآمن</h3><ul><li>الطلب والدفع من خلال البوت فقط</li><li>التفعيل بعد تأكيد الدفع</li><li>دعم مباشر من البوت أو موقع الدعم</li></ul></div></div></section>
 
-<section id="ref"><h2>برنامج الإحالات</h2><p class="sub">اكسب شريحة مجانية</p>
-<div class="card hot center" style="max-width:640px;margin:auto"><span class="tag">مجاني</span><h3>شريحة 15 يوم مجاناً</h3><p style="color:var(--mut)">ادعُ أصدقاءك من خلال البوت، وعند وصولك إلى <b style="color:var(--blue)">100 إحالة</b> تحصل على شريحة مجانية لمدة 15 يوماً.</p></div></section>
+<section id="how"><div class="sh"><h2>إزاي تطلب؟</h2><p>أربع خطوات بسيطة</p></div><div class="steps"><div class="step"><h3>افتح البوت</h3><p>ادخل على بوت تيليجرام واختار الخدمة.</p></div><div class="step"><h3>اختار الباقة</h3><p>حدد الباقة اللي تناسبك وشوف الفاتورة.</p></div><div class="step"><h3>ادفع وابعت الإيصال</h3><p>الدفع بفودافون كاش، وابعت صورة التحويل في البوت.</p></div><div class="step"><h3>استلم طلبك</h3><p>بعد تأكيد الدفع بيتم التفعيل أو إرسال الشريحة.</p></div></div></section>
 
-<section id="faq"><h2>أسئلة شائعة</h2><p class="sub">إجابات سريعة</p><div style="max-width:760px;margin:auto">
-<details><summary>إزاي أعرف إن جهازي بيدعم eSIM؟</summary><p>آيفون XS / XR وأحدث بيدعموا eSIM. في أندرويد بيختلف حسب الموديل: اطلب *#06# وشوف لو ظهر رقم EID.</p></details>
-<details><summary>لازم الجهاز يكون مفتوح (Unlocked)؟</summary><p>أيوه، الجهاز المقفول على شركة معينة مش بيقبل شريحة eSIM من مصدر تاني.</p></details>
-<details><summary>هل الأنلميتد فيه حد للسرعة أو الاستخدام؟</summary><p>لأ، من غير نزول في السرعة ومن غير حد يومي أو سقف طول مدة الباقة.</p></details>
-<details><summary>إمتى أستلم الشريحة؟</summary><p>بعد ما نراجع طلبك ونأكده.</p></details>
-<details><summary>الدفع بيتم إزاي؟</summary><p>الدفع قبل التفعيل من خلال البوت، وبتبعت صورة التحويل هناك.</p></details></div></section>
+<section id="ref"><div class="sh"><h2>برنامج الإحالات</h2><p>اكسب شريحة مجانية</p></div>
+<div class="card hot" style="max-width:640px;margin:auto;text-align:center"><span class="tag">مجاني</span><h3>شريحة 15 يوم مجاناً</h3><p style="color:var(--mut)">ادعُ أصدقاءك من خلال البوت، وعند وصولك إلى <b style="color:var(--red)">100 إحالة</b> تحصل على شريحة مجانية لمدة 15 يوماً.</p></div></section>
 
-<section id="support"><div class="cta"><h2 style="margin-bottom:10px">جاهز تبدأ؟</h2><p>اطلب دلوقتي، أو تواصل مع الدعم من خلال البوت لأي استفسار.</p>
-<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn " href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب من البوت</a><a class="btn blue" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">تواصل مع الدعم</a></div></div></section>
+<section id="faq"><div class="sh"><h2>أسئلة شائعة</h2><p>إجابات سريعة</p></div><div style="max-width:760px;margin:auto"><details><summary>إزاي أعرف إن جهازي بيدعم eSIM؟</summary><p>آيفون XS / XR وأحدث بيدعموا eSIM. في أندرويد بيختلف حسب الموديل: اطلب *#06# وشوف لو ظهر رقم EID.</p></details><details><summary>لازم الجهاز يكون مفتوح (Unlocked)؟</summary><p>أيوه، الجهاز المقفول على شركة معينة مش بيقبل شريحة eSIM من مصدر تاني.</p></details><details><summary>هل الأنلميتد فيه حد للسرعة أو الاستخدام؟</summary><p>لأ، من غير نزول في السرعة ومن غير حد يومي أو سقف طول مدة الباقة.</p></details><details><summary>إمتى أستلم الشريحة؟</summary><p>بعد ما نراجع طلبك ونأكده.</p></details><details><summary>الدفع بيتم إزاي؟</summary><p>الدفع قبل التفعيل من خلال البوت، وبتبعت صورة التحويل هناك.</p></details><details><summary>إزاي أسترد فلوسي؟</summary><p>فيه ضمان استرداد خلال 18 ساعة. تواصل مع الدعم من البوت أو من موقع الدعم وهنساعدك.</p></details></div></section>
+
+<section id="support"><div class="cta"><h2>جاهز تبدأ؟</h2><p>اطلب دلوقتي من البوت، أو تواصل مع الدعم من خلال موقع الدعم لأي استفسار.</p>
+<div class="cta-row" style="justify-content:center"><a class="btn " href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب من البوت</a><a class="btn white" href="https://my-bot-e752aa5d.aclclouds.online/" target="_blank" rel="noopener">تواصل مع الدعم</a></div></div></section>
 </main>
-<footer><div class="brand" style="justify-content:center;margin-bottom:8px;color:#fff"><img src="logo.jpg" alt="" width="32" height="32" style="width:32px;height:32px"><span>Elwakel | Net egypt</span></div>
-© Elwakel | Net egypt - جميع الحقوق محفوظة<br>الأسعار بالجنيه المصري وقابلة للتغيير. تأكد من السعر الحالي في <a href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">البوت</a>.</footer>
-<div class="float"><a class="btn " href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب من البوت</a></div>
+<footer><div class="wrap"><div class="fg"><div><div class="brand" style="margin-bottom:10px"><img src="1-logo.png" alt="" width="36" height="36" style="width:36px;height:36px"><span>Elwakel | Net egypt</span></div><p>شرائح eSIM وباقات إنترنت وPrivate Number. الطلب من خلال بوت تيليجرام.</p></div>
+<div><h4>الخدمات</h4><a href="#esim">شرائح eSIM</a><a href="#mobile">باقات الموبايل</a><a href="#private">Private Number</a></div>
+<div><h4>تواصل</h4><a href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">بوت تيليجرام</a><a href="https://my-bot-e752aa5d.aclclouds.online/" target="_blank" rel="noopener">موقع الدعم</a><a href="#faq">الأسئلة الشائعة</a></div></div>
+<div class="copy">© Elwakel | Net egypt - جميع الحقوق محفوظة<br>الأسعار بالجنيه المصري وقابلة للتغيير. تأكد من السعر الحالي في <a style="display:inline;color:#fff" href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">البوت</a>.</div></div></footer>
+<div class="float"><a class="btn white" href="https://my-bot-e752aa5d.aclclouds.online/" target="_blank" rel="noopener">الدعم</a><a class="btn " href="https://t.me/alriasa_egy_bot" target="_blank" rel="noopener">اطلب من البوت</a></div>
+<script>(function(){var e=document.querySelectorAll('section,.trust,.hero>*');if(!('IntersectionObserver' in window)){return}e.forEach(function(x){x.classList.add('rv')});var o=new IntersectionObserver(function(l){l.forEach(function(i){if(i.isIntersecting){i.target.classList.add('in');o.unobserve(i.target)}})},{threshold:.08});e.forEach(function(x){o.observe(x)});setTimeout(function(){e.forEach(function(x){x.classList.add('in')})},4000)})();</script>
 </body></html>

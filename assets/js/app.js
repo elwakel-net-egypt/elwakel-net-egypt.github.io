@@ -1572,4 +1572,6 @@
   }
   window.addEventListener("hashchange", function () { setTimeout(a2Render, 0); });
   setTimeout(a2Render, 0);
+  setTimeout(a2Render, 500);
+  setTimeout(a2Render, 1500);
 })();

@@ -909,7 +909,7 @@
         "<td>" + esc(o.product_name) + '<div class="muted">' + esc(o.tier_label) + "</div></td>" +
         "<td><b>" + (Number(o.amount) === 0 ? "مجاني" : money(o.amount)) + "</b></td>" +
         '<td><span class="status-badge ' + s.cls + '">' + s.label + "</span></td>" +
-        '<td>' + (o.has_receipt
+        '<td>' + ((o.receipt_path || o.has_receipt)
           ? '<a href="#" class="btn btn-sm btn-ghost" data-receipt="' + esc(o.order_no) + '">عرض</a>'
           : '<span class="muted">—</span>') + "</td>" +
         '<td><div class="actions">' + actions + "</div></td>" +

@@ -1627,3 +1627,32 @@
   setTimeout(a2Render, 500);
   setTimeout(a2Render, 1500);
 })();
+
+
+/* ---------- build check: a cached copy asks the server which build is live ---------- */
+(function () {
+  var BUILD = "20261210k";
+  function showBar() {
+    if (document.getElementById("upd-bar")) return;
+    var b = document.createElement("button");
+    b.id = "upd-bar";
+    b.type = "button";
+    b.textContent = "فيه تحديث — اضغط للتحديث";
+    b.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:99999;background:#1f7a4d;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:800;font-size:14px;font-family:inherit;box-shadow:0 10px 28px rgba(0,0,0,.5);cursor:pointer";
+    b.addEventListener("click", function () {
+      var base = location.href.replace(/#.*$/, "");
+      base += (base.indexOf("?") === -1 ? "?" : "&") + "b=" + Date.now();
+      location.replace(base + location.hash);
+    });
+    document.body.appendChild(b);
+  }
+  function check() {
+    fetch("/version.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.build && j.build !== BUILD) showBar(); })
+      .catch(function () {});
+  }
+  check();
+  setInterval(check, 60000);
+  window.addEventListener("focus", check);
+})();

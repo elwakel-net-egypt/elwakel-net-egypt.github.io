@@ -24,8 +24,9 @@
     </a>
     <nav class="nav">
       <a href="#/" data-nav="home">الرئيسية</a>
-      <a href="#/" data-scroll="products">الباقات</a>
+      <a href="#/support" data-nav="support">الدعم</a>
       <a href="#/status" data-nav="status">تتبع طلبك</a>
+      <a href="#/" data-goto="products" data-nav="products">الخدمات</a>
       <a href="#/admin" data-nav="admin">لوحة التحكم</a>
       <a href="#/" class="nav-cta" data-scroll="products">اطلب الآن</a>
     </nav>
@@ -41,6 +42,7 @@
       الدفع بفودافون كاش على <span data-cash>01092094330</span>.
     </div>
     <div class="footer-links">
+      <a href="#/support">الدعم</a>
       <a href="#/status">تتبع طلبك</a>
       <a href="#/admin">لوحة التحكم</a>
       <a href="https://www.facebook.com/share/1A9snJHvRM/?mibextid=wwXIfr" target="_blank" rel="noopener">بوست الضمان</a>
@@ -50,6 +52,25 @@
     <div>© <span id="year"></span> الوكيل نت ايجبت. الأسعار بالجنيه المصري وقابلة للتغيير.</div>
   </div>
 </footer>
+
+<nav class="mobile-nav" aria-label="التنقل">
+  <a href="#/" data-mnav="home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20h-6v-5.4H9V20H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span>الرئيسية</span>
+  </a>
+  <a href="#/support" data-mnav="support">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9.5L4 19.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <span>الدعم</span>
+  </a>
+  <a href="#/status" data-mnav="status">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.7 15.7 4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    <span>تتبع طلبك</span>
+  </a>
+  <a href="#/" data-goto="products" data-mnav="products">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span>الخدمات</span>
+  </a>
+</nav>
 
 <div id="toast" class="toast" hidden></div>
 

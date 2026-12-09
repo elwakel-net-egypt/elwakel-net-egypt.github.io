@@ -1,11 +1,12 @@
-/* Where the data lives. Change one line to move from the local preview server
- * to Supabase (see README, section "النشر على GitHub Pages"). */
+/* Where the data lives. The store runs on Supabase (project elwakel-store).
+ * The key below is the publishable (anon) key: it is safe in the browser
+ * because every table is protected by row-level security. */
 window.ELWAKEL_CONFIG = {
-  dataSource: "local",              // "local" | "supabase"
-  apiBase: "/api",                  // used by the local preview server
+  dataSource: "supabase",
+  apiBase: "/api",
   supabase: {
-    url: "",                        // https://<project-ref>.supabase.co
-    anonKey: "",                    // the public anon key (safe in the browser, guarded by RLS)
+    url: "https://qayxtikxweltoqxizssp.supabase.co",
+    anonKey: "sb_publishable_VB2v0rnCgAJJcedF_4VjXw_xRiyO4O_",
     bucket: "receipts"
   }
 };

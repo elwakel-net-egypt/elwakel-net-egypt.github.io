@@ -1530,15 +1530,15 @@
     let amt = null, upd = "";
     try {
       const r = await fetch(ADM_URL + "/auth/v1/user", { headers: { apikey: ADM_KEY, Authorization: "Bearer " + admTok() } });
+      if (r.status === 401 || r.status === 403) { admClear(); A2.admin = null; renderLogin(); return; }
       if (r.ok) {
         const u = await r.json();
         const md = (u && u.user_metadata) || {};
         if (md.owner_balance != null) { amt = md.owner_balance; upd = md.owner_balance_updated || ""; }
       }
     } catch (e) {}
-    const n = amt == null ? 0 : (Number(amt) || 0);
     const el = body.querySelector("#bal-amt");
-    if (el) el.innerHTML = n.toLocaleString("en-US") + '<span>ج.م</span>';
+    if (el) el.innerHTML = (amt == null ? "—" : (Number(amt) || 0).toLocaleString("en-US")) + '<span>ج.م</span>';
     const d = body.querySelector("#bal-date");
     if (d) d.textContent = upd ? "آخر تحديث " + adate(upd) : "";
   }

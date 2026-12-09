@@ -1631,7 +1631,7 @@
 
 /* ---------- build check: a cached copy asks the server which build is live ---------- */
 (function () {
-  var BUILD = "20261210k";
+  var BUILD = "20261210m";
   function showBar() {
     if (document.getElementById("upd-bar")) return;
     var b = document.createElement("button");
@@ -1655,4 +1655,20 @@
   check();
   setInterval(check, 60000);
   window.addEventListener("focus", check);
+})();
+
+
+/* ---------- safety: if an older renderer put its login form back, re-render ---------- */
+(function () {
+  function fixStale() {
+    try {
+      if ((location.hash || "").indexOf("#/admin") !== 0) return;
+      var txt = (document.body && document.body.innerText) || "";
+      if (txt.indexOf("الإيميل") !== -1 || txt.indexOf("server/set-admin") !== -1) {
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      }
+    } catch (e) {}
+  }
+  setTimeout(fixStale, 2200);
+  setTimeout(fixStale, 4000);
 })();

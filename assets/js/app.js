@@ -77,6 +77,53 @@
     document.querySelectorAll(".nav a[data-nav]").forEach((a) => {
       a.classList.toggle("active", a.dataset.nav === name);
     });
+    document.querySelectorAll(".mobile-nav a[data-mnav]").forEach((a) => {
+      a.classList.toggle("active", a.dataset.mnav === name);
+    });
+  }
+
+  /* ---------------- رجوع ---------------- */
+  const navStack = [];
+  let pendingScroll = null;
+
+  function pushNav(p) {
+    if (navStack[navStack.length - 1] !== p) navStack.push(p);
+  }
+
+  function goBack() {
+    navStack.pop();
+    const prev = navStack.pop();
+    location.hash = "#" + (prev || "/");
+  }
+
+  function addBackBar() {
+    const wrap = app.querySelector(".wrap");
+    if (!wrap || wrap.querySelector(".back-bar")) return;
+    const bar = document.createElement("div");
+    bar.className = "back-bar";
+    bar.innerHTML =
+      '<button type="button" class="btn btn-ghost btn-sm" id="back-btn">' +
+        '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        "<span>رجوع</span>" +
+      "</button>";
+    wrap.insertBefore(bar, wrap.firstChild);
+    bar.querySelector("#back-btn").addEventListener("click", goBack);
+  }
+
+  function afterRender() {
+    if (!pendingScroll) return;
+    const id = pendingScroll;
+    pendingScroll = null;
+    setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+  }
+
+  function withBack(out) {
+    addBackBar();
+    afterRender();
+    return out;
   }
 
   /* ---------------- router ---------------- */
@@ -87,14 +134,16 @@
     const seg = path.split("/").filter(Boolean);
 
     if (state.pollTimer) { clearInterval(state.pollTimer); state.pollTimer = null; }
+    pushNav(path);
 
     ensureCatalog()
       .then(() => {
-        if (seg.length === 0) return viewHome();
-        if (seg[0] === "p" && seg[1]) return viewProduct(seg[1]);
-        if (seg[0] === "order" && seg[1]) return viewOrder(seg[1], seg[2], q);
-        if (seg[0] === "status") return viewStatus(q.get("order") || "", q.get("phone") || "");
-        if (seg[0] === "admin") return viewAdmin(q);
+        if (seg.length === 0) { viewHome(); afterRender(); return; }
+        if (seg[0] === "p" && seg[1]) return withBack(viewProduct(seg[1]));
+        if (seg[0] === "order" && seg[1]) return withBack(viewOrder(seg[1], seg[2], q));
+        if (seg[0] === "status") return withBack(viewStatus(q.get("order") || "", q.get("phone") || ""));
+        if (seg[0] === "support") return withBack(viewSupport(q));
+        if (seg[0] === "admin") return withBack(viewAdmin(q));
         return viewHome();
       })
       .catch((e) => {
@@ -633,6 +682,54 @@
     });
   }
 
+  /* ---------------- support page ---------------- */
+  function viewSupport(q) {
+    navActive("support");
+    const orderNo = (q.get("order") || "").trim();
+    const phone = (q.get("phone") || "").trim();
+    app.innerHTML =
+      '<div class="wrap" style="max-width:760px">' +
+        '<div class="section-head" style="padding-top:34px"><div><h2>الدعم</h2>' +
+          '<p>اكتب رقم الطلب ورقم الموبايل اللي طلبت بيه، وبعدها ابعت رسالتك وهنرد عليك هنا.</p></div></div>' +
+        '<div class="panel" id="sup-form">' +
+          '<div class="field"><label for="sup-order">رقم الطلب</label>' +
+            '<input type="text" id="sup-order" value="' + esc(orderNo) + '" placeholder="ELW-000000-000" autocomplete="off"></div>' +
+          '<div class="field"><label for="sup-phone">رقم الموبايل</label>' +
+            '<input type="text" id="sup-phone" value="' + esc(phone) + '" placeholder="01xxxxxxxxx" inputmode="tel" autocomplete="off"></div>' +
+          '<button class="btn btn-primary" id="sup-open" style="width:fit-content">افتح المحادثة</button>' +
+        "</div>" +
+        '<div id="sup-live" hidden></div>' +
+      "</div>";
+
+    const open = async () => {
+      const on = (document.getElementById("sup-order").value || "").trim();
+      const ph = (document.getElementById("sup-phone").value || "").trim();
+      if (!on || !ph) { toast("اكتب رقم الطلب ورقم الموبايل", true); return; }
+      const btn = document.getElementById("sup-open");
+      btn.disabled = true;
+      try {
+        const o = await API.lookupOrder(on, ph);
+        if (!o) { toast("مفيش طلب بالبيانات دي", true); return; }
+        const live = document.getElementById("sup-live");
+        live.hidden = false;
+        live.innerHTML =
+          '<div class="panel" style="margin-bottom:12px">' +
+            '<div class="sub" style="margin:0">الطلب <b>' + esc(o.order_no) + "</b> — " + esc(o.product_name) + " — " + esc(o.tier_label) + "</div>" +
+          "</div>" +
+          supportBox(o.order_no, o.phone, "رسايلك بتوصل للدعم مربوطة بالطلب، وردهم بيظهر هنا.");
+        bindSupportBox(o.order_no, o.phone);
+      } catch (e) {
+        toast(e.message || "حصلت مشكلة، جرّب تاني", true);
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    document.getElementById("sup-open").addEventListener("click", open);
+    document.getElementById("sup-phone").addEventListener("keydown", (e) => { if (e.key === "Enter") open(); });
+    if (orderNo && phone) open();
+  }
+
   /* ---------------- status ---------------- */
   function viewStatus(orderNo, phone) {
     navActive("status");
@@ -719,6 +816,7 @@
     }
     if (!state.admin) {
       renderLogin();
+      addBackBar();
       return;
     }
     renderAdmin();
@@ -790,6 +888,8 @@
     if (state.adminTab === "messages") await renderMessages();
     else if (state.adminTab === "prices") await renderPrices();
     else await renderOrders();
+
+    addBackBar();
 
     startPolling();
   }
@@ -1072,6 +1172,14 @@
 
   /* ---------------- boot ---------------- */
   document.getElementById("year").textContent = new Date().getFullYear();
+  document.addEventListener("click", (e) => {
+    const a = e.target && e.target.closest ? e.target.closest("[data-goto]") : null;
+    if (!a) return;
+    e.preventDefault();
+    pendingScroll = a.dataset.goto;
+    if (location.hash === "" || location.hash === "#" || location.hash === "#/") afterRender();
+    else location.hash = "#/";
+  });
   window.addEventListener("hashchange", route);
   route();
 

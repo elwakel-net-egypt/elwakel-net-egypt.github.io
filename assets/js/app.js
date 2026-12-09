@@ -1298,7 +1298,7 @@
   }
 
   async function renderAdmin() {
-    const tabs = [["orders", "الطلبات"], ["messages", "الرسائل"], ["prices", "الأسعار"], ["account", "الحساب"]];
+    const tabs = [["balance", "الرصيد"], ["orders", "الطلبات"], ["messages", "الرسائل"], ["prices", "الأسعار"], ["account", "الحساب"]];
     APP.innerHTML =
       '<div class="wrap"><div class="adm-head"><h2>لوحة التحكم</h2>' +
         '<button class="btn btn-ghost btn-sm" id="logout">خروج</button></div>' +
@@ -1317,7 +1317,8 @@
       renderLogin();
     });
 
-    if (A2.adminTab === "messages") await renderMessages();
+    if (A2.adminTab === "balance") await renderBalance();
+    else if (A2.adminTab === "messages") await renderMessages();
     else if (A2.adminTab === "prices") await renderPrices();
     else if (A2.adminTab === "account") renderAccount();
     else await renderOrders();
@@ -1515,6 +1516,31 @@
         finally { b.disabled = false; setTimeout(() => { b.textContent = "حفظ"; b.classList.remove("ok"); }, 1600); }
       });
     });
+  }
+
+  async function renderBalance() {
+    const body = document.getElementById("admin-body");
+    if (!body) return;
+    body.innerHTML =
+      '<div class="bal-card">' +
+        '<div class="bal-top"><span class="bal-ico">💵</span><span>رصيدك الحالي المتاح للسحب</span></div>' +
+        '<div class="bal-amt" id="bal-amt"><span class="bal-skel">...</span></div>' +
+        '<div class="bal-sub"><span class="bal-badge">متاح للسحب</span><span id="bal-date"></span></div>' +
+      '</div>';
+    let amt = null, upd = "";
+    try {
+      const r = await fetch(ADM_URL + "/auth/v1/user", { headers: { apikey: ADM_KEY, Authorization: "Bearer " + admTok() } });
+      if (r.ok) {
+        const u = await r.json();
+        const md = (u && u.user_metadata) || {};
+        if (md.owner_balance != null) { amt = md.owner_balance; upd = md.owner_balance_updated || ""; }
+      }
+    } catch (e) {}
+    const n = amt == null ? 0 : (Number(amt) || 0);
+    const el = body.querySelector("#bal-amt");
+    if (el) el.innerHTML = n.toLocaleString("en-US") + '<span>ج.م</span>';
+    const d = body.querySelector("#bal-date");
+    if (d) d.textContent = upd ? "آخر تحديث " + adate(upd) : "";
   }
 
   function renderAccount() {

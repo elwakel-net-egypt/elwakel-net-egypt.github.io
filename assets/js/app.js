@@ -1213,7 +1213,23 @@
   const ADM_KEY = "sb_publishable_VB2v0rnCgAJJcedF_4VjXw_xRiyO4O_";
   const ADM_SESS = "elwakel.admin.session";
 
-  function admRead() { try { return JSON.parse(sessionStorage.getItem(ADM_SESS) || "null"); } catch (e) { return null; } }
+  let admMem = null;
+  function admRead() { if (admMem) return admMem; try { return JSON.parse(localStorage.getItem(ADM_SESS) || "null"); } catch (e) { return null; } }
+  function admSave(s) { admMem = s; try { if (localStorage.getItem(ADM_SESS)) localStorage.setItem(ADM_SESS, JSON.stringify(s)); } catch (e) {} }
+  function admClear() { admMem = null; try { localStorage.removeItem(ADM_SESS); sessionStorage.removeItem(ADM_SESS); } catch (e) {} }
+  async function admEnsure() {
+    const s = admRead();
+    if (!s || !s.refresh_token) return s;
+    if (s.expires_at && Date.now() < s.expires_at - 60000) return s;
+    try {
+      const r = await fetch(ADM_URL + "/auth/v1/token?grant_type=refresh_token", { method: "POST", headers: { apikey: ADM_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: s.refresh_token }) });
+      if (!r.ok) { admClear(); return null; }
+      const d = await r.json();
+      const ns = { access_token: d.access_token, refresh_token: d.refresh_token || s.refresh_token, username: s.username, expires_at: Date.now() + ((d.expires_in || 3600) * 1000) };
+      admSave(ns);
+      return ns;
+    } catch (e) { return s; }
+  }
   function admTok() { const s = admRead(); return (s && s.access_token) || ""; }
   function admPut(payload) {
     return fetch(ADM_URL + "/auth/v1/user", {
@@ -1222,7 +1238,7 @@
       body: JSON.stringify(payload)
     }).then(function (r) { if (!r.ok) throw new Error("مش قادرين نحفظ"); return r.json(); });
   }
-  async function admLogin(username, password) {
+  async function admLogin(username, password, remember) {
     const uname = String(username || "").trim();
     const r = await fetch(ADM_URL + "/auth/v1/token?grant_type=password", {
       method: "POST",
@@ -1241,8 +1257,11 @@
         body: JSON.stringify({ data: { username: uname } })
       });
     }
-    const s = { access_token: d.access_token, refresh_token: d.refresh_token, username: saved || uname };
-    sessionStorage.setItem(ADM_SESS, JSON.stringify(s));
+    const s = { access_token: d.access_token, refresh_token: d.refresh_token, username: saved || uname, expires_at: Date.now() + ((d.expires_in || 3600) * 1000) };
+    admMem = null;
+    try { localStorage.removeItem(ADM_SESS); sessionStorage.removeItem(ADM_SESS); } catch (e) {}
+    if (remember) { try { localStorage.setItem(ADM_SESS, JSON.stringify(s)); } catch (e) {} }
+    admSave(s);
     return s;
   }
 
@@ -1255,6 +1274,7 @@
           '<input type="text" id="user" autocomplete="username" placeholder="اسم المستخدم" autocapitalize="none">' +
           '<label for="pass">كلمة السر</label>' +
           '<input type="password" id="pass" autocomplete="current-password" placeholder="••••••••">' +
+          '<label class="remember" for="remember"><input type="checkbox" id="remember" checked><span>حفظ تسجيل الدخول</span></label>' +
           '<button id="login">دخول</button>' +
         "</div><div style=\"padding-bottom:56px\"></div></div>";
     const go = async () => {
@@ -1264,7 +1284,7 @@
       const b = APP.querySelector("#login");
       b.disabled = true; b.textContent = "بندخل...";
       try {
-        const s = await admLogin(u, p);
+        const s = await admLogin(u, p, !!(APP.querySelector("#remember") && APP.querySelector("#remember").checked));
         A2.admin = { username: s.username };
         atost("أهلاً بيك");
         renderAdmin();
@@ -1289,7 +1309,7 @@
 
     APP.querySelector("#logout").addEventListener("click", async () => {
       const t = admTok();
-      sessionStorage.removeItem(ADM_SESS);
+      admClear();
       if (t) { try { await fetch(ADM_URL + "/auth/v1/logout", { method: "POST", headers: { apikey: ADM_KEY, Authorization: "Bearer " + t } }); } catch (e) {} }
       A2.admin = null;
       if (A2.pollTimer) { clearInterval(A2.pollTimer); A2.pollTimer = null; }
@@ -1523,7 +1543,7 @@
       try {
         const r = await admPut({ data: { username: u } });
         const cur = admRead() || {}; cur.username = (r.user_metadata && r.user_metadata.username) || u;
-        sessionStorage.setItem(ADM_SESS, JSON.stringify(cur));
+        admSave(cur);
         A2.admin = { username: cur.username };
         atost("الاسم اتحفظ"); renderAccount();
       } catch (e) { atost(e.message || "الحفظ فشل", true); ev.currentTarget.disabled = false; }
@@ -1547,14 +1567,14 @@
           const fresh = await chk.json();
           const keep = admRead() || {};
           keep.access_token = fresh.access_token; keep.refresh_token = fresh.refresh_token;
-          sessionStorage.setItem(ADM_SESS, JSON.stringify(keep));
+          admSave(keep);
         }
         await admPut({ password: p1 });
         const u = body.querySelector("#uname").value.trim();
         if (u) {
           const r = await admPut({ data: { username: u } });
           const keep2 = admRead() || {}; keep2.username = (r.user_metadata && r.user_metadata.username) || u;
-          sessionStorage.setItem(ADM_SESS, JSON.stringify(keep2));
+          admSave(keep2);
           A2.admin = { username: keep2.username };
         }
         atost("كلمة السر اتحفظت"); renderAccount();
@@ -1568,7 +1588,13 @@
     var m = /tab=([a-z]+)/.exec(location.hash || "");
     if (m) A2.adminTab = m[1];
     if (!A2.admin) A2.admin = admRead();
-    if (!A2.admin) renderLogin(); else renderAdmin();
+    if (!A2.admin) { renderLogin(); return; }
+    (async function () {
+      const s = await admEnsure();
+      if (!s) { A2.admin = null; renderLogin(); return; }
+      A2.admin = { username: s.username || (A2.admin && A2.admin.username) || "" };
+      renderAdmin();
+    })();
   }
   window.addEventListener("hashchange", function () { setTimeout(a2Render, 0); });
   setTimeout(a2Render, 0);

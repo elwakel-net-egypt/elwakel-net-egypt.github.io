@@ -1187,3 +1187,389 @@
     .then((s) => { if (s) { state.admin = { email: s.email }; if ((location.hash || "").indexOf("#/admin") === 0) route(); } })
     .catch(() => {});
 })();
+
+
+
+(function () {
+  const APP = document.getElementById("app");
+  const API2 = window.API;
+  const A2 = { adminTab: "orders", admin: null, activeThread: null, orders: [], catalog: null, threads: [], knownUnread: 0, pollTimer: null };
+  const ASTATUS = { pending_review: { label: "قيد المراجعة" }, paid: { label: "مدفوع" }, completed: { label: "تم التنفيذ" }, rejected: { label: "مرفوض" } };
+  function aesc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function amoney(n) { return Number(n || 0).toLocaleString("ar-EG") + " ج.م"; }
+  function adate(t) { try { return new Date(t).toLocaleString("ar-EG", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
+  function atime(t) { try { return new Date(t).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
+  function atost(msg, isErr) {
+    var el = document.getElementById("toast"); if (!el) return;
+    el.textContent = msg; el.hidden = false;
+    el.style.background = isErr ? "#b8392f" : "";
+    clearTimeout(atost._t);
+    atost._t = setTimeout(function () { el.hidden = true; el.style.background = ""; }, 3200);
+  }
+
+  /* ---------- admin v2: username login + simple screens ---------- */
+  const ADM_EMAIL = "admin@elwakel.local";
+  const ADM_URL = "https://qayxtikxweltoqxizssp.supabase.co";
+  const ADM_KEY = "sb_publishable_VB2v0rnCgAJJcedF_4VjXw_xRiyO4O_";
+  const ADM_SESS = "elwakel.admin.session";
+
+  function admRead() { try { return JSON.parse(sessionStorage.getItem(ADM_SESS) || "null"); } catch (e) { return null; } }
+  function admTok() { const s = admRead(); return (s && s.access_token) || ""; }
+  function admPut(payload) {
+    return fetch(ADM_URL + "/auth/v1/user", {
+      method: "PUT",
+      headers: { apikey: ADM_KEY, Authorization: "Bearer " + admTok(), "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (r) { if (!r.ok) throw new Error("مش قادرين نحفظ"); return r.json(); });
+  }
+  async function admLogin(username, password) {
+    const uname = String(username || "").trim();
+    const r = await fetch(ADM_URL + "/auth/v1/token?grant_type=password", {
+      method: "POST",
+      headers: { apikey: ADM_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ email: ADM_EMAIL, password: password })
+    });
+    if (!r.ok) throw new Error("اسم المستخدم أو كلمة السر غلط");
+    const d = await r.json();
+    const meta = (d.user && d.user.user_metadata) || {};
+    const saved = String(meta.username || "").trim();
+    if (saved && saved.toLowerCase() !== uname.toLowerCase()) throw new Error("اسم المستخدم أو كلمة السر غلط");
+    if (!saved && uname) {
+      await fetch(ADM_URL + "/auth/v1/user", {
+        method: "PUT",
+        headers: { apikey: ADM_KEY, Authorization: "Bearer " + d.access_token, "Content-Type": "application/json" },
+        body: JSON.stringify({ data: { username: uname } })
+      });
+    }
+    const s = { access_token: d.access_token, refresh_token: d.refresh_token, username: saved || uname };
+    sessionStorage.setItem(ADM_SESS, JSON.stringify(s));
+    return s;
+  }
+
+  function renderLogin() {
+    APP.innerHTML =
+      '<div class="wrap" style="max-width:460px">' +
+        '<div class="section-head" style="padding-top:34px"><div><h2>لوحة التحكم</h2><p>دخول المسؤول فقط.</p></div></div>' +
+        '<div class="login-box">' +
+          '<label for="user">اسم المستخدم</label>' +
+          '<input type="text" id="user" autocomplete="username" placeholder="اسم المستخدم" autocapitalize="none">' +
+          '<label for="pass">كلمة السر</label>' +
+          '<input type="password" id="pass" autocomplete="current-password" placeholder="••••••••">' +
+          '<button id="login">دخول</button>' +
+        "</div><div style=\"padding-bottom:56px\"></div></div>";
+    const go = async () => {
+      const u = APP.querySelector("#user").value.trim();
+      const p = APP.querySelector("#pass").value;
+      if (!u || !p) { atost("اكتب اسم المستخدم وكلمة السر", true); return; }
+      const b = APP.querySelector("#login");
+      b.disabled = true; b.textContent = "بندخل...";
+      try {
+        const s = await admLogin(u, p);
+        A2.admin = { username: s.username };
+        atost("أهلاً بيك");
+        renderAdmin();
+      } catch (e) {
+        atost(e.message || "اسم المستخدم أو كلمة السر غلط", true);
+        b.disabled = false; b.textContent = "دخول";
+      }
+    };
+    APP.querySelector("#login").addEventListener("click", go);
+    APP.querySelector("#pass").addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+  }
+
+  async function renderAdmin() {
+    const tabs = [["orders", "الطلبات"], ["messages", "الرسائل"], ["prices", "الأسعار"], ["account", "الحساب"]];
+    APP.innerHTML =
+      '<div class="wrap"><div class="adm-head"><h2>لوحة التحكم</h2>' +
+        '<button class="btn btn-ghost btn-sm" id="logout">خروج</button></div>' +
+        '<div class="seg">' + tabs.map((t) =>
+          '<a href="#/admin?tab=' + t[0] + '" class="' + (A2.adminTab === t[0] ? "on" : "") + '">' + t[1] +
+            (t[0] === "messages" ? '<span class="bdg" id="unread-badge" style="display:none"></span>' : "") + "</a>").join("") +
+        '</div><div id="admin-body" style="padding:2px 0 56px"></div></div>';
+
+    APP.querySelector("#logout").addEventListener("click", async () => {
+      const t = admTok();
+      sessionStorage.removeItem(ADM_SESS);
+      if (t) { try { await fetch(ADM_URL + "/auth/v1/logout", { method: "POST", headers: { apikey: ADM_KEY, Authorization: "Bearer " + t } }); } catch (e) {} }
+      A2.admin = null;
+      if (A2.pollTimer) { clearInterval(A2.pollTimer); A2.pollTimer = null; }
+      atost("خرجت");
+      renderLogin();
+    });
+
+    if (A2.adminTab === "messages") await renderMessages();
+    else if (A2.adminTab === "prices") await renderPrices();
+    else if (A2.adminTab === "account") renderAccount();
+    else await renderOrders();
+    startPolling();
+  }
+
+  function startPolling() {
+    if (A2.pollTimer) clearInterval(A2.pollTimer);
+    A2.pollTimer = setInterval(async () => {
+      if (!A2.admin) return;
+      try {
+        const th = await API2.adminThreads();
+        const un = th.reduce((s, t) => s + (t.unread_admin || 0), 0);
+        const b = document.getElementById("unread-badge");
+        if (b) { b.textContent = un || ""; b.style.display = un ? "inline-block" : "none"; }
+        if (un > (A2.knownUnread || 0)) {
+          const t = th.find((x) => x.unread_admin);
+          if (t) atost("وصلتك رسالة من " + (t.name || t.phone));
+          if (A2.adminTab === "messages" && !A2.activeThread) renderMessages();
+        }
+        A2.knownUnread = un;
+      } catch (e) {}
+    }, 20000);
+  }
+
+  async function renderOrders() {
+    const body = document.getElementById("admin-body");
+    body.innerHTML = '<div class="card"><p class="sub">بنجيب الطلبات...</p></div>';
+    let orders;
+    try { orders = await API2.adminOrders(); } catch (e) {
+      body.innerHTML = '<div class="card"><p class="sub">' + aesc(e.message) + "</p></div>"; return;
+    }
+    A2.orders = orders;
+    const fresh = orders.filter((o) => o.status === "pending_review");
+    const done = orders.filter((o) => o.status !== "pending_review");
+    body.innerHTML =
+      '<div class="sec-t"><span>طلبات جديدة</span><span>' + fresh.length + "</span></div>" +
+      (fresh.length ? fresh.map(orderCard).join("")
+        : '<div class="card"><p class="sub" style="margin:0">مفيش طلبات جديدة.</p></div>') +
+      (done.length
+        ? '<div class="sec-t" style="margin-top:18px"><span>خلصت عليها</span><span>' + done.length + "</span></div>" +
+          '<div class="card" style="padding:6px 14px"><div class="done-bar" id="done-toggle" style="padding:12px 0">' +
+          '<span>اعرض اللي خلص</span><span id="done-arrow">▾</span></div>' +
+          '<div id="done-list" style="display:none">' + done.map(miniRow).join("") + "</div></div>" : "");
+
+    body.querySelectorAll("[data-status]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        b.disabled = true;
+        try {
+          await API2.adminSetStatus(b.dataset.order, b.dataset.status);
+          atost(b.dataset.status === "paid" ? "اتقبل الطلب" : "الطلب اترفض");
+          renderOrders();
+        } catch (e) { atost(e.message || "التحديث فشل", true); b.disabled = false; }
+      });
+    });
+    const tg = body.querySelector("#done-toggle");
+    if (tg) tg.addEventListener("click", () => {
+      const l = document.getElementById("done-list");
+      const open = l.style.display !== "none";
+      l.style.display = open ? "none" : "block";
+      document.getElementById("done-arrow").textContent = open ? "▾" : "▴";
+    });
+    body.querySelectorAll("[data-receipt]").forEach((el) => {
+      el.addEventListener("click", async (e) => {
+        e.preventDefault();
+        const o = A2.orders.find((x) => x.order_no === el.dataset.receipt);
+        try {
+          const u = await API2.receiptUrl(o);
+          if (u) window.open(u, "_blank", "noopener"); else atost("مفيش إيصال", true);
+        } catch (err) { atost("مش قادرين نفتح الإيصال", true); }
+      });
+    });
+    body.querySelectorAll("[data-thumb]").forEach(async (img) => {
+      const o = A2.orders.find((x) => x.order_no === img.dataset.thumb);
+      try { const u = await API2.receiptUrl(o); if (u) img.src = u; } catch (e) {}
+    });
+  }
+
+  function orderCard(o) {
+    const has = o.receipt_path || o.has_receipt;
+    return '<div class="card"><div class="row1"><div class="svc">' + aesc(o.product_name) +
+      '<div class="muted" style="font-size:13px;font-weight:500">' + aesc(o.tier_label) + "</div></div>" +
+      '<div class="amt">' + (Number(o.amount) === 0 ? "مجاني" : amoney(o.amount)) + "</div></div>" +
+      '<div class="who"><b>' + aesc(o.name) + '</b><a href="tel:' + aesc(o.phone) + '">' + aesc(o.phone) + "</a>" +
+      '<span class="muted" style="font-size:12px">' + aesc(o.order_no) + " · " + adate(o.created_at) + "</span></div>" +
+      (has ? '<div class="thumbs"><a href="#" class="thumb" data-receipt="' + aesc(o.order_no) + '">' +
+        '<img data-thumb="' + aesc(o.order_no) + '" alt=""><span>الإيصال</span></a></div>'
+        : '<div class="muted" style="margin-top:12px;font-size:13px">مفيش إيصال مرفوع</div>') +
+      '<div class="big-actions"><button class="b-ok" data-status="paid" data-order="' + aesc(o.order_no) + '">أقبل</button>' +
+      '<button class="b-no" data-status="rejected" data-order="' + aesc(o.order_no) + '">أرفض</button></div></div>';
+  }
+
+  function miniRow(o) {
+    const s = ASTATUS[o.status] || STATUS.pending_review;
+    return '<div class="mini"><div class="l"><b>' + aesc(o.name) + '</b><span class="muted">' +
+      aesc(o.product_name) + " · " + aesc(o.order_no) + "</span></div>" +
+      '<span class="pill ' + (o.status === "rejected" ? "p-no" : "p-ok") + '">' + s.label + "</span></div>";
+  }
+
+  async function renderMessages() {
+    const body = document.getElementById("admin-body");
+    if (A2.activeThread) return openThread(A2.activeThread);
+    let th;
+    try { th = await API2.adminThreads(); } catch (e) {
+      body.innerHTML = '<div class="card"><p class="sub">' + aesc(e.message) + "</p></div>"; return;
+    }
+    A2.threads = th;
+    const un = th.reduce((s, t) => s + (t.unread_admin || 0), 0);
+    A2.knownUnread = un;
+    const b = document.getElementById("unread-badge");
+    if (b) { b.textContent = un || ""; b.style.display = un ? "inline-block" : "none"; }
+    body.innerHTML = '<div class="sec-t"><span>الرسائل</span><span>' + th.length + "</span></div>" +
+      (th.length ? '<div class="tlist">' + th.map((t) =>
+        '<button class="titem" data-thread="' + aesc(t.id) + '"><div style="flex:1;min-width:0"><b>' +
+        aesc(t.name || t.phone) + '</b><div class="sub2">' + aesc(t.last_message || "") + '</div>' +
+        '<div class="sub2" style="opacity:.75">' + aesc((t.order_nos || []).join(" · ") || "بدون طلب") + " · " + atime(t.updated_at) + "</div></div>" +
+        (t.unread_admin ? '<span class="un">' + t.unread_admin + "</span>" : "") + "</button>").join("") + "</div>"
+        : '<div class="card"><p class="sub" style="margin:0">مفيش رسائل لسه.</p></div>');
+    body.querySelectorAll("[data-thread]").forEach((x) => {
+      x.addEventListener("click", () => { A2.activeThread = x.dataset.thread; renderMessages(); });
+    });
+  }
+
+  async function openThread(id) {
+    const body = document.getElementById("admin-body");
+    body.innerHTML = '<div class="card"><p class="sub">بنفتح المحادثة...</p></div>';
+    let t;
+    try { t = await API2.adminThread(id); } catch (e) {
+      body.innerHTML = '<div class="card"><p class="sub">' + aesc(e.message) + "</p></div>"; return;
+    }
+    body.innerHTML = '<button class="btn btn-ghost btn-sm" id="back-list" style="margin-bottom:10px">‹ كل الرسائل</button>' +
+      '<div class="card"><div class="row1"><div class="svc">' + aesc(t.name || t.phone) +
+      '<div class="muted" style="font-size:13px;font-weight:500">' + aesc(t.phone) +
+      ((t.order_nos && t.order_nos.length) ? " · " + aesc(t.order_nos.join(" · ")) : "") + "</div></div></div>" +
+      '<div class="chat">' + (t.messages || []).map((m) =>
+        '<div class="bub ' + (m.from === "store" ? "s" : "c") + '">' + aesc(m.body) + '<span class="t">' +
+        (m.from === "store" ? "أنت" : aesc(t.name || "العميل")) + " — " + adate(m.at) + "</span></div>").join("") +
+      '</div><div class="reply"><textarea id="reply" placeholder="اكتب الرد..."></textarea>' +
+      '<button id="send-reply">إرسال</button></div></div>';
+    body.querySelector("#back-list").addEventListener("click", () => { A2.activeThread = null; renderMessages(); });
+    body.querySelector("#send-reply").addEventListener("click", async (ev) => {
+      const ta = body.querySelector("#reply");
+      const txt = ta.value.trim();
+      if (!txt) { atost("اكتب الرد الأول", true); return; }
+      ev.currentTarget.disabled = true;
+      try { await API2.adminReply(id, txt); atost("الرد اتبعت"); openThread(id); }
+      catch (e) { atost(e.message || "الإرسال فشل", true); ev.currentTarget.disabled = false; }
+    });
+  }
+
+  async function renderPrices() {
+    const body = document.getElementById("admin-body");
+    let cat;
+    try { cat = await API2.getCatalog(); } catch (e) {
+      body.innerHTML = '<div class="card"><p class="sub">' + aesc(e.message) + "</p></div>"; return;
+    }
+    A2.catalog = cat;
+    const rows = [];
+    cat.categories.forEach((c) => cat.products.filter((p) => p.cat === c.id)
+      .forEach((p) => (p.tiers || []).forEach((t) => rows.push({ p: p, t: t }))));
+    body.innerHTML = '<div class="sec-t"><span>الأسعار</span><span>' + rows.length + "</span></div>" +
+      '<div class="card"><div class="prow" style="border-bottom:0"><div class="pn">رقم فودافون كاش<span>اللي بيظهر للعميل</span></div>' +
+      '<input type="text" id="cash" value="' + aesc(cat.settings.vodafoneCash) + '" style="width:120px;direction:ltr">' +
+      '<button id="save-cash">حفظ</button></div></div>' +
+      '<div class="card">' + rows.map((r) =>
+        '<div class="prow"><div class="pn">' + aesc(r.p.name) + "<span>" + aesc(r.t.label) + "</span></div>" +
+        '<input type="number" min="0" step="1" value="' + Number(r.t.price) + '" data-pid="' + aesc(r.p.id) + '" data-tid="' + aesc(r.t.id) + '">' +
+        '<button data-save="' + aesc(r.p.id) + "|" + aesc(r.t.id) + '">حفظ</button></div>').join("") + "</div>";
+
+    async function save(mut) {
+      const next = JSON.parse(JSON.stringify(A2.catalog));
+      mut(next);
+      await API2.adminSaveCatalog(next);
+      A2.catalog = next;
+      document.querySelectorAll("[data-cash]").forEach((el) => { el.textContent = next.settings.vodafoneCash; });
+    }
+    body.querySelector("#save-cash").addEventListener("click", async (ev) => {
+      const b = ev.currentTarget; b.disabled = true;
+      try { await save((n) => { n.settings.vodafoneCash = body.querySelector("#cash").value.trim(); });
+        atost("الرقم اتحفظ"); b.textContent = "اتحفظ ✓"; b.classList.add("ok");
+      } catch (e) { atost(e.message || "الحفظ فشل", true); }
+      finally { b.disabled = false; setTimeout(() => { b.textContent = "حفظ"; b.classList.remove("ok"); }, 1600); }
+    });
+    body.querySelectorAll("[data-save]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        const parts = b.dataset.save.split("|");
+        const inp = body.querySelector('input[data-pid="' + parts[0] + '"][data-tid="' + parts[1] + '"]');
+        const val = Math.max(0, Number(inp.value) || 0);
+        b.disabled = true;
+        try {
+          await save((n) => { const p = n.products.find((x) => x.id === parts[0]);
+            const t = p && p.tiers.find((x) => x.id === parts[1]); if (t) t.price = val; });
+          atost("السعر اتحفظ"); b.textContent = "اتحفظ ✓"; b.classList.add("ok");
+        } catch (e) { atost(e.message || "الحفظ فشل", true); }
+        finally { b.disabled = false; setTimeout(() => { b.textContent = "حفظ"; b.classList.remove("ok"); }, 1600); }
+      });
+    });
+  }
+
+  function renderAccount() {
+    const body = document.getElementById("admin-body");
+    const s = admRead() || {};
+    const uname = (A2.admin && A2.admin.username) || s.username || "";
+    const setup = !uname;
+    body.innerHTML =
+      '<div class="acct"><h3>اسم المستخدم</h3><p class="hint">ده اللي بتكتبه في خانة الدخول.</p>' +
+      '<div class="f"><label for="uname">اسم المستخدم</label><input type="text" id="uname" value="' + aesc(uname) + '" autocapitalize="none"></div>' +
+      '<button id="save-uname">حفظ الاسم</button></div>' +
+      (setup
+        ? '<div class="acct"><h3>كلمة السر</h3><p class="hint">أول مرة: اكتب اسم المستخدم وكلمة السر اللي عايزها.</p>' +
+          '<div class="f"><label for="p1">كلمة السر</label><input type="password" id="p1" autocomplete="new-password"></div>' +
+          '<button id="save-pass">حفظ كلمة السر</button></div>'
+        : '<div class="acct"><h3>تغيير كلمة السر</h3><p class="hint">لازم تكتب الحالية الأول.</p>' +
+          '<div class="f"><label for="pc">كلمة السر الحالية</label><input type="password" id="pc" autocomplete="current-password"></div>' +
+          '<div class="f"><label for="p1">الجديدة</label><input type="password" id="p1" autocomplete="new-password"></div>' +
+          '<div class="f"><label for="p2">تأكيد الجديدة</label><input type="password" id="p2" autocomplete="new-password"></div>' +
+          '<button id="save-pass">حفظ كلمة السر</button></div>');
+
+    body.querySelector("#save-uname").addEventListener("click", async (ev) => {
+      const u = body.querySelector("#uname").value.trim();
+      if (u.length < 3) { atost("الاسم قصير", true); return; }
+      ev.currentTarget.disabled = true;
+      try {
+        const r = await admPut({ data: { username: u } });
+        const cur = admRead() || {}; cur.username = (r.user_metadata && r.user_metadata.username) || u;
+        sessionStorage.setItem(ADM_SESS, JSON.stringify(cur));
+        A2.admin = { username: cur.username };
+        atost("الاسم اتحفظ"); renderAccount();
+      } catch (e) { atost(e.message || "الحفظ فشل", true); ev.currentTarget.disabled = false; }
+    });
+
+    body.querySelector("#save-pass").addEventListener("click", async (ev) => {
+      const p1 = body.querySelector("#p1").value;
+      const p2 = setup ? p1 : body.querySelector("#p2").value;
+      const cur = setup ? "" : body.querySelector("#pc").value;
+      if (p1.length < 6) { atost("كلمة السر قصيرة (٦ على الأقل)", true); return; }
+      if (p1 !== p2) { atost("كلمتين السر مش زي بعض", true); return; }
+      if (!setup && !cur) { atost("اكتب كلمة السر الحالية", true); return; }
+      ev.currentTarget.disabled = true;
+      try {
+        if (cur) {
+          const chk = await fetch(ADM_URL + "/auth/v1/token?grant_type=password", {
+            method: "POST", headers: { apikey: ADM_KEY, "Content-Type": "application/json" },
+            body: JSON.stringify({ email: ADM_EMAIL, password: cur })
+          });
+          if (!chk.ok) throw new Error("كلمة السر الحالية غلط");
+          const fresh = await chk.json();
+          const keep = admRead() || {};
+          keep.access_token = fresh.access_token; keep.refresh_token = fresh.refresh_token;
+          sessionStorage.setItem(ADM_SESS, JSON.stringify(keep));
+        }
+        await admPut({ password: p1 });
+        const u = body.querySelector("#uname").value.trim();
+        if (u) {
+          const r = await admPut({ data: { username: u } });
+          const keep2 = admRead() || {}; keep2.username = (r.user_metadata && r.user_metadata.username) || u;
+          sessionStorage.setItem(ADM_SESS, JSON.stringify(keep2));
+          A2.admin = { username: keep2.username };
+        }
+        atost("كلمة السر اتحفظت"); renderAccount();
+      } catch (e) { atost(e.message || "الحفظ فشل", true); ev.currentTarget.disabled = false; }
+    });
+  }
+
+
+  function a2Render() {
+    if ((location.hash || "").indexOf("#/admin") !== 0) return;
+    var m = /tab=([a-z]+)/.exec(location.hash || "");
+    if (m) A2.adminTab = m[1];
+    if (!A2.admin) A2.admin = admRead();
+    if (!A2.admin) renderLogin(); else renderAdmin();
+  }
+  window.addEventListener("hashchange", function () { setTimeout(a2Render, 0); });
+  setTimeout(a2Render, 0);
+})();
